@@ -62,4 +62,4 @@ class ConversationRecord(BaseModel):
     }
 
     def to_jsonl(self) -> str:
-        return self.model_dump_json(ensure_ascii=False)
+        return json.dumps(self.model_dump(), ensure_ascii=False)
