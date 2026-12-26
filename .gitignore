@@ -19,6 +19,7 @@ venv.bat/
 # Config & secrets (may contain owner_id / paths)
 config.yaml
 config.*.yaml
+!config.example.yaml
 *.secret
 secrets/
 consent.json
@@ -31,6 +32,7 @@ exports/
 *.jsonl
 *.json
 *.csv
+!requirements.txt
 *.txt
 *.html
 *.db

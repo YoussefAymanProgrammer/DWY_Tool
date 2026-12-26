@@ -1,0 +1,60 @@
+# Configuration template for DWY Tool.
+# Copy to config.yaml and adjust. NEVER commit config.yaml to GitHub.
+
+# --- Identity (marks YOUR messages as green bubbles & assistant targets) ---
+owner_id: "+1234567890"
+owner_name: "Youssef"
+
+# --- Paths ---
+input_dir: "./exports"
+output_dir: "./dataset"
+temp_dir: "./.temp"
+log_file: "./logs/processing.log"
+consent_file: "./consent.json"
+
+# --- Privacy ---
+redact_pii: true
+redact_phones: true
+redact_emails: true
+strict_pii: false
+
+# --- Dataset split (by conversation — no conversation appears in 2 splits) ---
+train_ratio: 0.8
+val_ratio: 0.1
+test_ratio: 0.1
+split_by_conversation: true
+min_context_messages: 1
+max_message_chars: 4000
+
+# --- ML Framework Templates (optional one-click export) ---
+ml_templates: []  # e.g. [sfttrainer, alpaca, openai_chat, sharegpt]
+
+# --- Reports ---
+generate_nutrition_label: true   # JSON + HTML "nutrition facts" for the dataset
+sign_provenance: true            # Cryptographically sign each record
+provenance_salt: ""              # Optional salt for provenance signatures (keep secret)
+
+# --- Quality & Consent Filters ---
+min_quality_score: 0.0           # 0.0-1.0, filter out low-quality messages
+require_consent: false           # Skip records with non-consented participants in context
+arabic_dialect: true             # Detect Arabic dialect & language tags
+
+# --- Media ---
+include_media: true
+media_copy_to_output: true
+
+# --- Export formats ---
+export_formats: [jsonl, json, csv, txt, html]
+
+# --- Language / UI ---
+language: "auto"
+rtl_aware: true
+
+# --- Safety limits ---
+max_archive_files: 10000
+max_archive_size_bytes: 5368709120
+max_single_file_bytes: 524288000
+
+# --- Logging ---
+log_level: "INFO"
+log_raw_conversations: false   # NEVER true in production
