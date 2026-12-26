@@ -1,0 +1,77 @@
+# --- SAFETY: Never commit secrets, configs with owner IDs, or real data ---
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+env.bat/
+venv.bat/
+*.env
+.env
+.env.local
+.env.*.local
+
+# Config & secrets (may contain owner_id / paths)
+config.yaml
+config.*.yaml
+*.secret
+secrets/
+consent.json
+consent.*.json
+*.manifest.json
+
+# Outputs & data (never commit real conversations)
+dataset/
+exports/
+*.jsonl
+*.json
+*.csv
+*.txt
+*.html
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs (may contain file paths - keep local)
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build / APK / distribution
+build/
+dist/
+*.apk
+*.aab
+*.exe
+*.msi
+*.dmg
+*.pkg
+*.tar.gz
+*.whl
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary
+.temp/
+.tmp/
+smoke/
+
+# Testing artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+test-*.jsonl

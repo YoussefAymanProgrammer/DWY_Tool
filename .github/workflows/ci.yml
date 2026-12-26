@@ -1,0 +1,50 @@
+name: CI - Test DWY Tool
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest pytest-cov
+
+      - name: Run tests
+        run: |
+          pytest tests/ -v --cov=src.wem_export --cov-report=term-missing
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+          file: ./coverage.xml
+          flags: unittests
+          name: dwy-tool-${{ matrix.python-version }}
+
+      - name: Verify no secrets committed
+        run: |
+          echo "Checking for accidental secrets..."
+          if grep -r "sk_live\|sk_test\|AKIA\|ghp_" . --include="*.py" --include="*.yaml" --include="*.md" --include="*.json" 2>/dev/null; then
+            echo "❌ Potential secrets found!"
+            exit 1
+          else
+            echo "✓ No secrets detected"
+          fi
