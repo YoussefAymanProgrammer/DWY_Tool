@@ -6,6 +6,7 @@ Roles: "user" = conversation participant, "assistant" = account owner only.
 
 from __future__ import annotations
 
+import json
 from datetime import datetime
 from enum import Enum
 from typing import Any, Optional
@@ -62,4 +63,4 @@ class ConversationRecord(BaseModel):
     }
 
     def to_jsonl(self) -> str:
-        return json.dumps(self.model_dump(), ensure_ascii=False)
+        return json.dumps(self.model_dump(), ensure_ascii=False, separators=(",", ":"))
